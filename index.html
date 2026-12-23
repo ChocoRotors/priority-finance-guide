@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Priority V26 quick guide</title>
+<meta name="claude:search" content="An unofficial quick guide to working in Priority ERP V26. Readers tap parts of a sample form to see what each does, follow short steps for records, searches and reports, check fixes for common problems and filter a keyboard shortcut list. White page with deep teal bands. Also a cheat sheet or user manual summary.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9efef);--teal:light-dark(#0b5d63,#0f4a4f);--link:light-dark(#0b5d63,#7fd0d3);--mist:light-dark(#e6f1f1,#152427);--rule:light-dark(#c9d3d3,#33474a);--hot:light-dark(#b8321a,#ff9a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 16px;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:18px;margin:0 0 8px}
+p{max-width:68ch;margin:0 0 14px}a{color:var(--link)}.mist{background:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px}
+ol,ul{padding-left:22px;margin:0 0 14px}li{margin:0 0 7px}
+kbd{font:600 14px Inter,sans-serif;border:1px solid var(--rule);border-bottom-width:3px;border-radius:5px;padding:2px 7px;background:var(--bg);white-space:nowrap}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--teal);color:#fff}.hero p{color:#e3f1f1}
+.stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.form{background:#fff;color:#14161a;border-radius:8px;overflow:hidden;box-shadow:0 14px 0 #0003}
+.form button{font:14px Inter,sans-serif;color:inherit;background:#fff;border:1px solid #c9d3d3;border-radius:5px;min-height:44px;padding:6px 10px;cursor:pointer;text-align:left}
+.form button:hover{background:#e6f1f1}.form button[aria-pressed=true]{background:#0b5d63;color:#fff;border-color:#0b5d63}
+.r{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px;border-bottom:1px solid #dfe6e6}.r .g{flex:1}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px}
+.say{border-top:2px solid #fff;padding-top:14px}.say h2{font-size:26px}
+@media(max-width:680px){.stage{grid-template-columns:minmax(0,1fr)}.say{min-height:150px}}
+</style>
+<header class="hero band"><div class="in">
+<h1>Find your way around Priority V26</h1>
+<p>Almost everything in Priority happens in a form laid out like this one. Select any part to see what it does.</p>
+<div class="stage"><div class="form" id="form" aria-label="Sample form">
+<div class="r"><button data-k="new">+ New</button><button data-k="quick">Quick search</button><span class="g"></span><button data-k="adv">Advanced search</button><button data-k="auto">Automations</button><button data-k="view">Change view</button></div>
+<div class="r"><button data-k="actions">Actions</button><span class="g"></span><button data-k="undo">Undo</button><button data-k="del">Delete</button><button data-k="hist">History</button><button data-k="att">Attachments</button></div>
+<div class="f"><button data-k="req">Vendor *<br><b>Sample Supplies</b></button><button data-k="status">Status<br><b>Draft</b></button><button data-k="ro">Order number<br><b>Set by system</b></button><button data-k="drill">Payment terms<br><b>30 days</b></button></div>
+<div class="r"><button data-k="sub">Subform: Order items</button><button data-k="sub">Subform: Remarks</button></div>
+<div class="r"><button data-k="bar">Company name and record count</button></div>
+</div><div class="say" aria-live="polite"><h2 id="st">Vendor *</h2><p id="sd">A red asterisk marks a required field. You can't leave the record until every required field is filled.</p></div></div>
+<p style="margin:26px 0 0;font-size:14px">Simplified drawing with sample data. Your screen may differ by version and permissions.</p>
+</div></header>
+<style>nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}nav div{display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px)}nav a{flex:none;padding:13px 0;text-decoration:none;font-weight:600;font-size:15px}</style>
+<nav aria-label="Sections"><div><a href="#records">Records</a><a href="#search">Search</a><a href="#reports">Reports</a><a href="#finance">Finance checks</a><a href="#new">New in V26</a><a href="#fix">Fix a problem</a><a href="#keys">Shortcuts</a></div></nav>
+<main>
+<section class="band" id="records"><div class="in"><h2>Priority saves as you move, so check before you leave the line</h2>
+<div class="grid"><div><h3>Add a record</h3><ol><li>Open the form and select New, or press <kbd>Ctrl+Enter</kbd>.</li><li>Fill in every field marked with a red asterisk.</li><li>Open the subforms below to add lines, remarks or other detail.</li><li>Read it through, then go back to the list. It is already saved.</li></ol></div>
+<div><h3>Paste from Excel</h3><ol><li>Arrange your columns in the same order as the form.</li><li>Copy the cells, then paste them into the form.</li><li>Read any warning. It usually means a column doesn't match.</li></ol><p>Avoid “Paste without Warnings” for amounts, accounts or dates.</p></div>
+<div><h3>Delete or hide</h3><p><b>Delete</b> removes the record from the database. <b>Hide Record</b> only takes it off your current list, and a new search brings it back.</p><p>If you only want a shorter list, hide.</p></div></div></div></section>
+<section class="band mist" id="search"><div class="in"><h2>Pick the search that matches what you know</h2>
+<div class="grid"><div><h3>You know the document</h3><p>Use the search bar at the top of the screen, or Quick Search inside the form. Type a number or part of a name.</p></div>
+<div><h3>You want a filtered list</h3><p>In List view, hover over a column heading and select the filter icon. Add filters on more columns to narrow the list.</p></div>
+<div><h3>You repeat the same search</h3><p>Save it from Advanced Search. Each form holds up to 19 saved searches, and one can run by default when the form opens.</p></div>
+<div><h3>You need the screen, not the data</h3><p>Use the magnifying glass by the menu bar to find a form, report or program by its title. Tick Ignore Case first.</p></div>
+<div><h3>You have a list in Excel</h3><p>Copy the values and paste them into an Advanced Search condition to find them all at once.</p></div>
+<div><h3>You know part of the text</h3><p><kbd>*</kbd> stands for any run of characters and <kbd>?</kbd> for exactly one. So <b>*32</b> finds everything ending in 32.</p></div></div></div></section>
+<section class="band" id="reports"><div class="in"><h2>Decide where a report is going before you run it</h2>
+<div class="grid"><div><h3>To read it</h3><p>Choose Display Report. It opens in the browser, and many items link back to their form.</p></div>
+<div><h3>To work on it</h3><p>Choose Download as Spreadsheet on a <b>new</b> run. Tick Lock File if nobody should alter the copy.</p></div>
+<div><h3>To reuse a layout</h3><p>Build a spreadsheet template. Keep the DataSheet tab and the file name as they are, and put formulas on a separate sheet.</p></div>
+<div><h3>To change its design</h3><p>Duplicate the format first, then edit the copy. Report design changes reach every user in every company on the system.</p></div>
+<div><h3>To read a BI report</h3><p>BI figures come from a preparation program that usually runs overnight. Today's entries may not be there yet.</p></div></div></div></section>
+<style>.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;list-style:none;padding:0}.do li{border-top:1px solid #ffffff66;padding:16px 0;margin:0}.do b{display:block;font-size:18px}</style>
+<section class="band hero" id="finance"><div class="in"><h2>Six checks before you rely on a number</h2>
+<ul class="do"><li><b>Right company</b>Read the company name in the bottom bar before you enter anything.</li><li><b>Right companies in the report</b>Your Select Multiple Companies choice also affects consolidated statements.</li><li><b>Right currency</b>Check the currency on the document and in the report's input screen.</li><li><b>Full list</b>Clear old filters before you total a column. A hidden or filtered line is not in the sum.</li><li><b>Who changed it</b>Open History: Statuses shows status changes and Changes shows edits to other data.</li><li><b>Support attached</b>Attach the invoice or approval to the record so a reviewer can find it.</li></ul></div></section>
+<section class="band" id="new"><div class="in"><h2>V26 adds an AI assistant that can act, not just answer</h2>
+<div class="grid"><div><h3>What it does</h3><p>aiERP Companion takes requests in plain language. It can run reports, update documents and create purchase orders. One agent records journal entries and posts them.</p></div>
+<div><h3>Who has it</h3><p>Priority describes it as a gradual rollout for its cloud customers, with possible extra licence cost. If you don't see it, ask your administrator.</p></div>
+<div><h3>How to use it safely</h3><p>Follow your company's approval rules. Check the account, amount, date and company yourself, and have someone else review anything that posts.</p></div></div></div></section>
+<style>details{border-top:1px solid var(--rule)}details:last-of-type{border-bottom:1px solid var(--rule)}summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:17px}</style>
+<section class="band mist" id="fix"><div class="in"><h2>Stuck? Start with Undo</h2>
+<details open><summary>I can't leave the line</summary><p>Close the message, then undo your last change. If a required value is missing and you don't have it, right-click and choose Hide Record. On an unsaved new record, that discards it.</p></details>
+<details><summary>There is no Save button</summary><p>There isn't one. Moving to another line, opening a subform or closing the form saves the record.</p></details>
+<details><summary>My record disappeared</summary><p>You are probably in Single Record view. Press <kbd>F4</kbd> for the list, or <kbd>Page Up</kbd> to go back through records.</p></details>
+<details><summary>The fields are gray and I can't type</summary><p>Gray fields are read-only, and some forms are for searching only. If you should be able to edit it, ask your administrator about permissions.</p></details>
+<details><summary>A field turned green</summary><p>You are in search mode. Press <kbd>Enter</kbd> to go back to entering data.</p></details>
+<details><summary>The menu has vanished</summary><p>Focus view hides it. Select Back to List.</p></details></div></section>
+<style>#q{font:16px Inter,sans-serif;width:100%;max-width:420px;min-height:46px;padding:8px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);margin:6px 0 22px}#kl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px;margin:0}#kl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding:10px 0}#kl dd{margin:0;text-align:right}</style>
+<section class="band" id="keys"><div class="in"><h2>Keyboard shortcuts</h2>
+<label for="q">Filter by key or action</label><br><input id="q" type="search" placeholder="For example, search or F4" autocomplete="off">
+<dl id="kl"></dl><p id="none" hidden>No shortcut matches. Try a shorter word.</p></div></section>
+</main>
+<footer class="band hero"><div class="in"><p>Unofficial summary, based on the V26.0 User Interface Guide (April 2026) and written in our own words. The finance checks and safety tips are our own advice. Not produced or endorsed by Priority Software. Priority is a trademark of Priority Software Ltd.</p><p style="margin:0">For the official manual, visit <a style="color:#fff" href="https://www.priority-software.com">priority-software.com</a>. Older versions may look different.</p></div></footer>
+<script>{
+const T={new:['New','Opens a blank record in Focus view, with nothing else on screen.'],quick:['Quick search','Finds one record when you know its number, name or another detail.'],adv:['Advanced search','Combines several conditions. Save the ones you use often.'],auto:['Automations','Holds macros, business rules and autofill rules for this form.'],view:['Change view','Switches between the list and a single record. F4 does the same.'],actions:['Actions','Programs, reports and printouts that apply to this record.'],undo:['Undo','Reverses your last change. Try this first if the form won\'t let you leave.'],del:['Delete','Removes the record from the database. To clear it from your list only, use Hide Record.'],hist:['History','Shows who changed the status and who edited other data.'],att:['Attachments','Keeps files such as invoices with the record. Available once the record has data.'],req:['Vendor *','A red asterisk marks a required field. You can\'t leave the record until every required field is filled.'],status:['Status','Shows where the document stands. Pick a new one from the list to move it on.'],ro:['Read-only field','Gray fields are filled by the system and can\'t be typed over.'],drill:['List field','Choose from the list, or press F6 twice to open the form it comes from.'],sub:['Subform','Holds the detail behind the record, such as order lines. Press F5 to see every subform.'],bar:['Bottom bar','Shows the company you are working in and how many records are loaded. Check it before you enter anything.']};
+const B=[...document.querySelectorAll('#form button')],pick=b=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));const[t,d]=T[b.dataset.k];document.getElementById('st').textContent=t;document.getElementById('sd').textContent=d};
+B.forEach(b=>b.addEventListener('click',()=>pick(b)));pick(B.find(b=>b.dataset.k==='req'));
+const K=[['Ctrl+Enter','New document or line'],['Ctrl+Delete','Delete document or line'],['Ctrl+Z','Undo last action'],['F4','Switch list and record view'],['F7','Hide line from the form'],['Ctrl+F7','Clear the form'],['F11','Search mode'],['Shift+F11','Advanced Search'],['Ctrl+0','Run default search'],['Ctrl+1 to 9','Run a saved search'],['Ctrl+]','Menu search'],['Ctrl+F5','Actions list'],['Ctrl+F11','Refresh the form'],['F5','Choose a subform'],['F12','First subform'],['F6','Open list or calendar in an empty field'],['F6, F6','Drill down to the source form'],['F8','Return with the chosen value'],['F1','Field help'],['F10','Copy the field above'],['Ctrl+H','Copy entire column'],['Ctrl+F9','Copy field to a buffer'],['F9','Paste from a buffer'],['Ctrl+F8','Sum the column to this line'],['Ctrl+F3','Find a value in this field'],['Ctrl+G','Go to a record by number'],['Ctrl+Home','First record'],['Ctrl+End','Last record'],['Ctrl+I','Add an attachment'],['Ctrl+L','Copy a link to the record'],['Ctrl+B','Form Design'],['Alt+1 to 9','Run a saved macro'],['Ctrl+[','To Do List'],['Ctrl+Break','Stop the current action'],['Esc','Close the form']];
+const q=document.getElementById('q'),draw=()=>{const s=q.value.trim().toLowerCase(),m=K.filter(k=>k.join(' ').toLowerCase().includes(s));document.getElementById('kl').innerHTML=m.map(([k,d])=>`<div><dt><kbd>${k}</kbd></dt><dd>${d}</dd></div>`).join('');document.getElementById('none').hidden=m.length>0};
+q.addEventListener('input',draw);draw();
+}</script></body></html>
